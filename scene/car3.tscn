@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://crsxf5peivkq5" path="res://scripts/car.gd" id="1_jq7ls"]
 [ext_resource type="Texture2D" uid="uid://ocjfhrelwysu" path="res://graphics/cars/red.png" id="2_86fav"]
-[ext_resource type="AudioStream" uid="uid://b72b6pqe72w3n" path="res://audio/car.mp3" id="3_86fav"]
+[ext_resource type="AudioStream" path="res://audio/engine_recorded.wav" id="3_86fav"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fn14k"]
 size = Vector2(20, 12)
@@ -20,7 +20,7 @@ shape = SubResource("RectangleShape2D_fn14k")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=835454839]
 stream = ExtResource("3_86fav")
-volume_db = -10.335
+volume_db = -8.0
 autoplay = true
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=774046749]

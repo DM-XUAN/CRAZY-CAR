@@ -8,6 +8,11 @@ func _ready() -> void:
 	if position.x < 0:
 		SPEED *= -1
 		$carSprite.flip_h = true
+	var s: AudioStream = $AudioStreamPlayer2D.stream
+	if s is AudioStreamWAV:
+		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		s.loop_begin = 0
+		s.loop_end = int(s.get_length() * s.mix_rate)
 		
 func _physics_process(delta: float) -> void:
 	

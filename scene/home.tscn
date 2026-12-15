@@ -22,8 +22,6 @@
 
 [ext_resource type="Texture2D" path="res://graphics/objects/bench.png" id="bench"]
 
-[ext_resource type="AudioStream" path="res://audio/S31-City on Speed.ogg" id="music"]
-
 [sub_resource type="StyleBoxFlat" id="score"]
 bg_color = Color(1.00000, 0.97647, 0.93333, 1.00000)
 border_width_left = 1
@@ -741,9 +739,5 @@ horizontal_alignment = 2
 [node name="TrafficAnimation" type="AnimationPlayer" parent="Layout"]
 libraries = {"": SubResource("animations")}
 autoplay = "traffic"
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("music")
-autoplay = true
 
 [connection signal="pressed" from="Layout/Menu/Button" to="." method="_on_button_pressed"]

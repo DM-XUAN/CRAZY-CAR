@@ -11,11 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://cqw6406mp7ak8" path="res://scene/car3.tscn" id="7_17rxn"]
 [ext_resource type="FontFile" uid="uid://hqpa84d2dqvp" path="res://fonts/Better VCR 9.0.1.ttf" id="8_ll5lq"]
 [ext_resource type="Texture2D" uid="uid://bkgrir378horu" path="res://graphics/player/player_simple.png" id="10_sng2h"]
-[ext_resource type="AudioStream" uid="uid://d05385du5fc0j" path="res://audio/S31-City on Speed.ogg" id="10_yq8tf"]
 [ext_resource type="Script" uid="uid://u1v68u4fhtxa" path="res://Scripts/stamina_ui.gd" id="11_i6gbm"]
-[ext_resource type="AudioStream" uid="uid://dje5pbo2orx3l" path="res://audio/not-a-big-crash.mp3" id="11_ym5sv"]
+[ext_resource type="AudioStream" path="res://audio/crash_cartoon.wav" id="11_ym5sv"]
 [ext_resource type="PackedScene" uid="uid://bjy72q2obme1f" path="res://scene/body.tscn" id="14_81276"]
-[ext_resource type="AudioStream" uid="uid://baxbyubo7smmh" path="res://audio/gave-a-bonus-after-accumulating-a-certain-number-of-points.mp3" id="16_0lu6w"]
+[ext_resource type="AudioStream" path="res://audio/score_real.wav" id="16_0lu6w"]
 [ext_resource type="PackedScene" path="res://scene/street_decor.tscn" id="decor_street"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fn14k"]
@@ -225,17 +224,12 @@ position = Vector2(-49, 236)
 
 [node name="Audio" type="Node" parent="." unique_id=1491931143]
 
-[node name="BGM" type="AudioStreamPlayer" parent="Audio" unique_id=398263049]
-stream = ExtResource("10_yq8tf")
-volume_db = -10.731
-autoplay = true
-
 [node name="crash" type="AudioStreamPlayer" parent="Audio" unique_id=1054877687]
 stream = ExtResource("11_ym5sv")
-volume_db = 24.0
+volume_db = -4.0
 
 [node name="getScore" type="AudioStreamPlayer" parent="Audio" unique_id=236136932]
 stream = ExtResource("16_0lu6w")
-volume_db = 24.0
+volume_db = -6.0
 
 [connection signal="timeout" from="Timer" to="creatCar" method="_on_timer_timeout"]
