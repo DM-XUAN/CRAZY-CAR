@@ -11,11 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://cqw6406mp7ak8" path="res://scene/car3.tscn" id="7_17rxn"]
 [ext_resource type="FontFile" uid="uid://hqpa84d2dqvp" path="res://fonts/Better VCR 9.0.1.ttf" id="8_ll5lq"]
 [ext_resource type="Texture2D" uid="uid://bkgrir378horu" path="res://graphics/player/player_simple.png" id="10_sng2h"]
-[ext_resource type="Script" uid="uid://u1v68u4fhtxa" path="res://Scripts/stamina_ui.gd" id="11_i6gbm"]
+[ext_resource type="Script" uid="uid://u1v68u4fhtxa" path="res://scripts/stamina_ui.gd" id="11_i6gbm"]
 [ext_resource type="AudioStream" path="res://audio/crash_cartoon.wav" id="11_ym5sv"]
 [ext_resource type="PackedScene" uid="uid://bjy72q2obme1f" path="res://scene/body.tscn" id="14_81276"]
 [ext_resource type="AudioStream" path="res://audio/score_real.wav" id="16_0lu6w"]
 [ext_resource type="PackedScene" path="res://scene/street_decor.tscn" id="decor_street"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="script_pause"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fn14k"]
 size = Vector2(180, 40)
@@ -26,6 +27,64 @@ size = Vector2(180, 40)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvao0"]
 bg_color = Color(18.892157, 18.892157, 18.892157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_panel"]
+bg_color = Color(1, 0.97647, 0.93333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.53333, 0.67059, 0.77255, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.33333, 0.53333, 0.67059, 0.28)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_normal"]
+bg_color = Color(0.96078, 0.54118, 0.43922, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.38824, 0.54118, 0.67059, 0.28)
+shadow_size = 5
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_hover"]
+bg_color = Color(1, 0.64706, 0.54902, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.38824, 0.54118, 0.67059, 0.24)
+shadow_size = 6
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_pressed"]
+bg_color = Color(0.9098, 0.47451, 0.38039, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20784, 0.29804, 0.47843, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
 
 [node name="game" type="Node2D" unique_id=643946123 node_paths=PackedStringArray("scoreLabel", "hpCanvas", "timer")]
 y_sort_enabled = true
@@ -227,9 +286,116 @@ position = Vector2(-49, 236)
 [node name="crash" type="AudioStreamPlayer" parent="Audio" unique_id=1054877687]
 stream = ExtResource("11_ym5sv")
 volume_db = -4.0
+bus = &"SFX"
 
 [node name="getScore" type="AudioStreamPlayer" parent="Audio" unique_id=236136932]
 stream = ExtResource("16_0lu6w")
 volume_db = -6.0
+bus = &"SFX"
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 10
+visible = false
+script = ExtResource("script_pause")
+
+[node name="Shade" type="ColorRect" parent="PauseMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.113725, 0.172549, 0.278431, 0.62)
+
+[node name="Panel" type="Panel" parent="PauseMenu"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -165.0
+offset_right = 230.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause_panel")
+
+[node name="Title" type="Label" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_top = 30.0
+offset_right = 460.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.20784, 0.29804, 0.47843, 1)
+theme_override_fonts/font = ExtResource("8_ll5lq")
+theme_override_font_sizes/font_size = 44
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubTitle" type="Label" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_top = 90.0
+offset_right = 460.0
+offset_bottom = 114.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.32157, 0.43529, 0.53725, 1)
+theme_override_fonts/font = ExtResource("8_ll5lq")
+theme_override_font_sizes/font_size = 13
+text = "TAKE A BREATH."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 140.0
+offset_right = 390.0
+offset_bottom = 190.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_colors/font_focus_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_colors/font_hover_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_colors/font_pressed_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_fonts/font = ExtResource("8_ll5lq")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = SubResource("StyleBoxFlat_pause_focus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_pressed")
+text = "RESUME"
+
+[node name="MenuButton" type="Button" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 205.0
+offset_right = 390.0
+offset_bottom = 255.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_colors/font_focus_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_colors/font_hover_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_colors/font_pressed_color = Color(0.14902, 0.21961, 0.34118, 1)
+theme_override_fonts/font = ExtResource("8_ll5lq")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/focus = SubResource("StyleBoxFlat_pause_focus")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pause_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pause_pressed")
+text = "MAIN MENU"
+
+[node name="Hint" type="Label" parent="PauseMenu/Panel"]
+layout_mode = 0
+offset_top = 272.0
+offset_right = 460.0
+offset_bottom = 296.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.32157, 0.43529, 0.53725, 1)
+theme_override_fonts/font = ExtResource("8_ll5lq")
+theme_override_font_sizes/font_size = 11
+text = "ESC TO RESUME"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="timeout" from="Timer" to="creatCar" method="_on_timer_timeout"]

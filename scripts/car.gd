@@ -17,7 +17,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	
 	var direction = Vector2.RIGHT
-	position += direction * (SPEED + Global.score * 10) * delta 
+	position += direction * (SPEED + signf(SPEED) * Global.score * 10) * delta 
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:

@@ -1,0 +1,40 @@
+# CRAZY-CAR (Frogger) — project notes for AI assistants
+
+Engine: Godot 4.8 (Forward Plus), GDScript, Windows. Project root: D:\CRAZY-CAR
+Main scene: res://scene/home.tscn (menu). Start button -> res://scene/game.tscn.
+
+## Autoloads
+- Global (res://scripts/global.gd): score, historyScore, inputEnable, maxHp, currentHp, playerPosition.
+  historyScore is persisted to user://save.cfg via load_history()/_ready and save_history() (called in game.gd update_score on new record).
+- AudioManager (res://scripts/audio_manager.gd): creates "Music"/"SFX" audio buses and a Master limiter,
+  then owns one looping BGM AudioStreamPlayer (res://audio/8bit.wav) that survives scene changes.
+  Never add another BGM player to home.tscn/game.tscn.
+
+## Audio
+- Buses: Music (BGM), SFX (crash, score, car engines), Master has a Limiter.
+- game.tscn -> Audio/crash  : res://audio/crash_cartoon.wav (bus SFX), triggered in creatCar.gd take_damage().
+- game.tscn -> Audio/getScore: res://audio/score_real.wav (bus SFX), triggered in game.gd update_score().
+- car1/2/3.tscn: AudioStreamPlayer2D with res://audio/engine_recorded.wav (bus SFX); car.gd loops it
+  (AudioStreamWAV.LOOP_FORWARD) and frees the car on screen_exited.
+- Trigger effects with play() (not playing = true), pitch is randomised to avoid repetition.
+- Do not reference deleted files (car.mp3, not-a-big-crash.mp3, crash_real.wav, S31-City on Speed.ogg, etc.).
+- Audio files live in res://audio/; keep SFX short WAV 48 kHz, music OGG/WAV.
+
+## Other scripts
+- home.gd: menu layout scale + start button.
+- game.gd: scoring, HP hearts, goal area signal.
+- creatCar.gd: timer spawns random cars, crash handling, respawn/death.
+- player.gd: WASD movement, run + stamina; sprint changes animation speed.
+- car.gd: moves car, flips sprite, frees on off-screen.
+- stamina_ui.gd: stamina bar.
+- pause_menu.gd: game.tscn PauseMenu CanvasLayer (PROCESS_MODE_ALWAYS); ESC toggles pause, RESUME / MAIN MENU
+  buttons, mutes SFX bus while paused (BGM keeps playing). SceneTreeTimers in game.gd/creatCar.gd use
+  create_timer(t, false) so they do not advance while paused.
+
+## Rules for editing
+- Keep changes minimal and in the existing style (tabs, snake_case, typed vars where low risk).
+- Ask before renaming nodes/files or changing project.godot autoloads; scene references use node paths.
+- Verify: close the Godot editor first, then run
+  "D:\Godot\Godot_v4.8-stable_win64_console.exe" --headless --path D:\CRAZY-CAR --quit-after 60 res://scene/game.tscn
+  and make sure no SCRIPT ERROR appears (resource-leak warnings at exit are harmless).
+- Audio/visual asset licensing: only CC0/original assets.

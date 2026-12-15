@@ -6,15 +6,20 @@ extends Node2D
 @export var peopleImg : PackedScene
 @export var timer : Timer
 
+var is_resetting : bool = false
+
 func _ready() -> void:
+	# 新一局开始时分数清零，最高分保留。
+	Global.score = 0
+	scoreLabel.text = "score: " + str(Global.score)
 	Global.currentHp = Global.maxHp
 	update_HP(Global.currentHp)
 	$basic_Map/Area2D.connect("body_entered",on_goal_body_entered)
 
 
 func on_goal_body_entered(body: Node2D) -> void:
-	# 只有当前玩家可以得分。
-	if body != $player:
+	# 只有当前玩家可以得分，且过关重置过程中不会重复触发。
+	if body != $player or is_resetting:
 		return
 	# 得分后更新分数，玩家回到出发点，增加游戏难度
 	update_score()
@@ -24,13 +29,16 @@ func on_goal_body_entered(body: Node2D) -> void:
 # 更新玩家分数
 func update_score():
 	# 得分音效
-	$Audio/getScore.playing = true
+	$Audio/getScore.pitch_scale = randf_range(0.97, 1.03)
+	$Audio/getScore.play()
 	
 	#加分系统
 	Global.score += 1
 	scoreLabel.text = "score: " + str(Global.score)
 	if Global.score > Global.historyScore:
 		Global.historyScore = Global.score
+		# 破纪录时立即写入存档。
+		Global.save_history()
 
 # 更新玩家生命值
 func update_HP(hp : int):
@@ -49,7 +57,10 @@ func update_HP(hp : int):
 		
 # 得分后留下玩家模型并重置玩家位置
 func reset_game():
-	await get_tree().create_timer(2.0).timeout
+	# 过关期间禁用输入，防止玩家在这 2 秒内再次触发终点。
+	is_resetting = true
+	Global.inputEnable = false
+	await get_tree().create_timer(2.0, false).timeout
 	var setPosition = $player.position
 	var people = peopleImg.instantiate()
 	people.position = setPosition
@@ -58,6 +69,8 @@ func reset_game():
 	$player.position = Global.playerPosition
 	$player.stamina = $player.max_stamina
 	$basic_Map.add_child(people)
+	Global.inputEnable = true
+	is_resetting = false
 	
 # 得分后加快车生成速度
 func up_car_creat():
